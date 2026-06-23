@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análise de Conformidade Publicitária · Apostas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style> body { margin: 0; } </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" data-presets="react">
+const { useState, useCallback, useRef } = React;
+
+const __mk = (els) => ({ className = "" }) =>
+  React.createElement(
+    "svg",
+    { className, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" },
+    els.map((e, i) => React.createElement(e[0], Object.assign({ key: i }, e[1])))
+  );
+const Upload = __mk([["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{d:"M7 10l5-5 5 5"}],["path",{d:"M12 5v12"}]]);
+const FileImage = __mk([["path",{d:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"}],["path",{d:"M14 2v6h6"}],["circle",{cx:10,cy:13,r:2}],["path",{d:"M20 17l-3.5-3.5L9 21"}]]);
+const AlertTriangle = __mk([["path",{d:"M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"}],["path",{d:"M12 9v4"}],["path",{d:"M12 17h.01"}]]);
+const CheckCircle2 = __mk([["circle",{cx:12,cy:12,r:10}],["path",{d:"M8 12l3 3 5-6"}]]);
+const XCircle = __mk([["circle",{cx:12,cy:12,r:10}],["path",{d:"M15 9l-6 6"}],["path",{d:"M9 9l6 6"}]]);
+const ShieldAlert = __mk([["path",{d:"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"}],["path",{d:"M12 8v4"}],["path",{d:"M12 16h.01"}]]);
+const Loader2 = __mk([["path",{d:"M21 12a9 9 0 1 1-6.219-8.56"}]]);
+const ChevronDown = __mk([["path",{d:"M6 9l6 6 6-6"}]]);
+const Copy = __mk([["rect",{x:9,y:9,width:13,height:13,rx:2}],["path",{d:"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"}]]);
+const Scale = __mk([["path",{d:"M12 3v18"}],["path",{d:"M5 7h14"}],["path",{d:"M5 7l-3 6h6z"}],["path",{d:"M19 7l-3 6h6z"}],["path",{d:"M7 21h10"}]]);
+const Eye = __mk([["path",{d:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"}],["circle",{cx:12,cy:12,r:3}]]);
+const Trash2 = __mk([["path",{d:"M3 6h18"}],["path",{d:"M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"}],["path",{d:"M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"}],["path",{d:"M10 11v6"}],["path",{d:"M14 11v6"}]]);
+const FileText = __mk([["path",{d:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"}],["path",{d:"M14 2v6h6"}],["path",{d:"M9 13h6"}],["path",{d:"M9 17h6"}]]);
+const Gavel = __mk([["path",{d:"M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"}],["path",{d:"M16 11l4-4"}],["path",{d:"M10 5l6 6"}],["path",{d:"M13 2l7 7"}],["path",{d:"M3 21h11"}]]);
+const Layers = __mk([["path",{d:"M12 2l9 5-9 5-9-5 9-5z"}],["path",{d:"M3 12l9 5 9-5"}],["path",{d:"M3 17l9 5 9-5"}]]);
+const ListChecks = __mk([["path",{d:"M3 5l1.5 1.5L7 4"}],["path",{d:"M3 12l1.5 1.5L7 11"}],["path",{d:"M3 19l1.5 1.5L7 18"}],["path",{d:"M11 6h10"}],["path",{d:"M11 13h10"}],["path",{d:"M11 20h10"}]]);
+const Sparkles = __mk([["path",{d:"M12 3l1.9 4.6L18 9l-4.1 1.4L12 15l-1.9-4.6L6 9l4.1-1.4z"}],["path",{d:"M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8z"}]]);
+const Info = __mk([["circle",{cx:12,cy:12,r:10}],["path",{d:"M12 16v-4"}],["path",{d:"M12 8h.01"}]]);
+
+
+/* ------------------------------------------------------------------ *
+ *  PROMPT DE ANÁLISE — base regulatória brasileira embarcada
+ *  (Lei 14.790/2023; Portarias SPA/MF 1.231/2024, 1.207/2024,
+ *   722/2024, 1.143/2024; CDC; LGPD; ECA; autorregulação CONAR)
+ * ------------------------------------------------------------------ */
+
+
+/* ------------------------------------------------------------------ */
+
+const MEDIA_TYPES = {
+  "image/png": "image/png",
+  "image/jpeg": "image/jpeg",
+  "image/jpg": "image/jpeg",
+  "image/webp": "image/webp",
+};
+
+const STATUS_STYLES = {
+  Conforme: {
+    badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    dot: "bg-emerald-500",
+    icon: CheckCircle2,
+  },
+  "Atenção": {
+    badge: "bg-amber-50 text-amber-700 border-amber-200",
+    dot: "bg-amber-500",
+    icon: AlertTriangle,
+  },
+  "Não Conforme": {
+    badge: "bg-rose-50 text-rose-700 border-rose-200",
+    dot: "bg-rose-500",
+    icon: XCircle,
+  },
+};
+
+const RISK_STYLES = {
+  Baixo: { text: "text-emerald-700", bar: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  "Médio": { text: "text-amber-700", bar: "bg-amber-500", chip: "bg-amber-50 text-amber-700 border-amber-200" },
+  Alto: { text: "text-orange-700", bar: "bg-orange-500", chip: "bg-orange-50 text-orange-700 border-orange-200" },
+  "Crítico": { text: "text-rose-700", bar: "bg-rose-500", chip: "bg-rose-50 text-rose-700 border-rose-200" },
+};
+
+const SEV_CHIP = {
+  Baixo: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  "Médio": "bg-amber-50 text-amber-700 border-amber-200",
+  Alto: "bg-orange-50 text-orange-700 border-orange-200",
+  "Crítico": "bg-rose-50 text-rose-700 border-rose-200",
+};
+
+const EV_TYPE_LABEL = {
+  texto: "Texto",
+  logo: "Logo",
+  odd: "Odd",
+  cta: "CTA",
+  influenciador: "Influenciador",
+  bonus: "Bônus",
+  apelo: "Apelo",
+  advertencia: "Advertência",
+  outro: "Elemento",
+};
+
+function fileToData(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      const base64 = String(dataUrl).split(",")[1] || "";
+      resolve({ dataUrl, base64 });
+    };
+    reader.onerror = () => reject(new Error("Falha ao ler o arquivo."));
+    reader.readAsDataURL(file);
+  });
+}
+
+function normalizeResult(raw) {
+  const r = raw || {};
+  const clamp = (n) => Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
+  return {
+    status_conformidade: ["Conforme", "Atenção", "Não Conforme"].includes(r.status_conformidade)
+      ? r.status_conformidade
+      : "Atenção",
+    nivel_risco: ["Baixo", "Médio", "Alto", "Crítico"].includes(r.nivel_risco) ? r.nivel_risco : "Médio",
+    score_risco: clamp(r.score_risco),
+    disposicao_recomendada: ["Aprovar", "Aprovar com ajustes obrigatórios", "Reprovar veiculação"].includes(
+      r.disposicao_recomendada
+    )
+      ? r.disposicao_recomendada
+      : null,
+    resumo_executivo: r.resumo_executivo || "",
+    verificacoes_positivas: Array.isArray(r.verificacoes_positivas) ? r.verificacoes_positivas : [],
+    texto_ocr: r.texto_ocr || "",
+    alertas: Array.isArray(r.alertas) ? r.alertas : [],
+    regras_avaliadas: Array.isArray(r.regras_avaliadas) ? r.regras_avaliadas : [],
+    regras_descumpridas: Array.isArray(r.regras_descumpridas) ? r.regras_descumpridas : [],
+    fundamentacao: r.fundamentacao || "",
+    recomendacoes: Array.isArray(r.recomendacoes) ? r.recomendacoes : [],
+    evidencias_extraidas: Array.isArray(r.evidencias_extraidas) ? r.evidencias_extraidas : [],
+  };
+}
+
+function extractJsonString(text) {
+  let clean = String(text).replace(/```json/gi, "").replace(/```/g, "").trim();
+  const start = clean.indexOf("{");
+  if (start === -1) throw new Error("Resposta sem JSON.");
+  return clean.slice(start);
+}
+
+// Tenta reparar JSON truncado: corta no último ponto "seguro" e fecha
+// strings/colchetes/chaves que ficaram abertos pela interrupção da resposta.
+function repairTruncatedJson(input) {
+  const stack = [];
+  let inString = false;
+  let escape = false;
+  let lastSafe = -1; // índice (exclusivo) após o último valor completo no nível atual
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (inString) {
+      if (escape) {
+        escape = false;
+      } else if (ch === "\\") {
+        escape = true;
+      } else if (ch === '"') {
+        inString = false;
+        lastSafe = i + 1;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === "{") {
+      stack.push("}");
+    } else if (ch === "[") {
+      stack.push("]");
+    } else if (ch === "}" || ch === "]") {
+      stack.pop();
+      lastSafe = i + 1;
+    } else if (ch === ",") {
+      lastSafe = i; // antes da vírgula = ponto seguro
+    } else if (/[\d}\]"a-z]/i.test(ch)) {
+      // fim provável de número/booleano/null
+      if (/[0-9eul]/i.test(ch)) lastSafe = i + 1;
+    }
+  }
+
+  if (lastSafe === -1) throw new Error("JSON irrecuperável.");
+  let body = input.slice(0, lastSafe).replace(/,\s*$/, "");
+
+  // Reconstrói a pilha de fechamentos a partir do corpo já truncado
+  const closers = [];
+  let s2 = false;
+  let e2 = false;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (s2) {
+      if (e2) e2 = false;
+      else if (ch === "\\") e2 = true;
+      else if (ch === '"') s2 = false;
+      continue;
+    }
+    if (ch === '"') s2 = true;
+    else if (ch === "{") closers.push("}");
+    else if (ch === "[") closers.push("]");
+    else if (ch === "}" || ch === "]") closers.pop();
+  }
+  while (closers.length) body += closers.pop();
+  return body;
+}
+
+function parseAnalysis(text) {
+  const raw = extractJsonString(text);
+  const end = raw.lastIndexOf("}");
+  if (end !== -1) {
+    try {
+      return JSON.parse(raw.slice(0, end + 1));
+    } catch (e) {
+      /* tenta reparar abaixo */
+    }
+  }
+  return JSON.parse(repairTruncatedJson(raw));
+}
+
+async function callAnalysis(img) {
+  const res = await fetch("/api/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ base64: img.base64, mediaType: img.mediaType }),
+  });
+  if (!res.ok) {
+    let msg = "Erro na chamada de análise (" + res.status + ").";
+    try {
+      const e = await res.json();
+      if (e && e.error) msg = e.error;
+    } catch (_) {}
+    throw new Error(msg);
+  }
+  const data = await res.json();
+  const parsed = parseAnalysis(data.text || "");
+  return normalizeResult(parsed);
+}
+
+/* ----------------------------- UI parts ----------------------------- */
+
+function StatusBadge({ status }) {
+  const s = STATUS_STYLES[status] || STATUS_STYLES["Atenção"];
+  const Icon = s.icon;
+  return (
+    <span className={"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold " + s.badge}>
+      <Icon className="w-3.5 h-3.5" />
+      {status}
+    </span>
+  );
+}
+
+function ScoreGauge({ score, nivel }) {
+  const rs = RISK_STYLES[nivel] || RISK_STYLES["Médio"];
+  return (
+    <div>
+      <div className="flex items-baseline justify-between mb-1.5">
+        <span className="text-xs font-medium text-slate-500 uppercase tracking-wide">Score de risco</span>
+        <span className={"text-2xl font-bold tabular-nums " + rs.text}>{score}<span className="text-sm text-slate-400 font-normal">/100</span></span>
+      </div>
+      <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
+        <div className={"h-full rounded-full transition-all duration-700 " + rs.bar} style={{ width: score + "%" }} />
+      </div>
+    </div>
+  );
+}
+
+function Section({ icon: Icon, title, count, children }) {
+  return (
+    <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-slate-100 bg-slate-50/70">
+        <Icon className="w-4 h-4 text-slate-500" />
+        <h3 className="text-sm font-semibold text-slate-700">{title}</h3>
+        {typeof count === "number" && (
+          <span className="ml-auto text-xs font-medium text-slate-400 tabular-nums">{count}</span>
+        )}
+      </div>
+      <div className="p-4">{children}</div>
+    </div>
+  );
+}
+
+const TIPO_CHIP = {
+  "Infração": "bg-rose-100 text-rose-700 border-rose-200",
+  "Risco interpretativo": "bg-amber-100 text-amber-700 border-amber-200",
+  "Boa prática": "bg-sky-100 text-sky-700 border-sky-200",
+};
+
+function AlertCard({ alert, open, onToggle, onHover }) {
+  const sev = SEV_CHIP[alert.severidade] || SEV_CHIP["Médio"];
+  const tipo = alert.tipo_apontamento;
+  const norma = [alert.norma, alert.dispositivo].filter(Boolean).join(", ");
+  return (
+    <div
+      className="border border-slate-200 rounded-lg overflow-hidden"
+      onMouseEnter={() => onHover(alert.evidencia_ids || [])}
+      onMouseLeave={() => onHover([])}
+    >
+      <button
+        onClick={onToggle}
+        className="w-full flex items-start gap-3 px-3.5 py-3 text-left hover:bg-slate-50 transition-colors"
+      >
+        <span className={"mt-0.5 inline-flex shrink-0 items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold " + sev}>
+          {alert.severidade}
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="block text-sm font-medium text-slate-800">{alert.titulo}</span>
+          <span className="flex items-center gap-2 mt-1 flex-wrap">
+            {tipo && (
+              <span className={"inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] font-semibold " + (TIPO_CHIP[tipo] || TIPO_CHIP["Risco interpretativo"])}>
+                {tipo}
+              </span>
+            )}
+            {alert.categoria && <span className="text-xs text-slate-400">{alert.categoria}</span>}
+          </span>
+        </span>
+        <ChevronDown className={"w-4 h-4 text-slate-400 shrink-0 mt-0.5 transition-transform " + (open ? "rotate-180" : "")} />
+      </button>
+      {open && (
+        <div className="px-3.5 pb-3.5 pt-1 space-y-3 text-sm border-t border-slate-100 bg-slate-50/40">
+          {alert.trecho && (
+            <div className="rounded-md bg-white border border-slate-200 px-3 py-2">
+              <span className="text-[11px] uppercase tracking-wide text-slate-400 font-medium">Trecho sinalizado</span>
+              <p className="text-slate-700 mt-0.5 italic">"{alert.trecho}"</p>
+            </div>
+          )}
+          {alert.descricao && <Field label="O que foi identificado" value={alert.descricao} />}
+          {norma && (
+            <div>
+              <span className="text-[11px] uppercase tracking-wide text-slate-400 font-medium">Base normativa</span>
+              <p className="mt-0.5 text-slate-800 font-medium flex items-center gap-2 flex-wrap">
+                {norma}
+                {alert.confianca_normativa && (
+                  <span
+                    className={
+                      "inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium border " +
+                      (alert.confianca_normativa === "Alta"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : alert.confianca_normativa === "Baixa"
+                        ? "bg-slate-50 text-slate-500 border-slate-200"
+                        : "bg-amber-50 text-amber-700 border-amber-200")
+                    }
+                  >
+                    confiança {alert.confianca_normativa}
+                  </span>
+                )}
+              </p>
+            </div>
+          )}
+          {alert.explicacao_juridica && <Field label="Explicação jurídica e operacional" value={alert.explicacao_juridica} />}
+          {alert.impacto_regulatorio && <Field label="Impacto regulatório" value={alert.impacto_regulatorio} />}
+          {alert.recomendacao && (
+            <div className="rounded-md bg-blue-50/60 border border-blue-100 px-3 py-2">
+              <span className="text-[11px] uppercase tracking-wide text-blue-500 font-medium">Recomendação</span>
+              <p className="text-slate-700 mt-0.5">{alert.recomendacao}</p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Field({ label, value, accent }) {
+  return (
+    <div>
+      <span className="text-[11px] uppercase tracking-wide text-slate-400 font-medium">{label}</span>
+      <p className={"mt-0.5 " + (accent ? "text-slate-800 font-medium" : "text-slate-600")}>{value}</p>
+    </div>
+  );
+}
+
+function EvidenceOverlay({ img, evidences, highlighted }) {
+  return (
+    <div className="relative inline-block w-full">
+      <img src={img.dataUrl} alt={img.name} className="w-full rounded-lg border border-slate-200 block" />
+      {evidences
+        .filter((e) => e.bbox && typeof e.bbox.x === "number")
+        .map((e) => {
+          const b = e.bbox;
+          const active = highlighted.includes(e.id);
+          return (
+            <div
+              key={e.id}
+              className={
+                "absolute rounded-md transition-all duration-200 pointer-events-none " +
+                (active
+                  ? "border-2 border-rose-500 bg-rose-500/10 shadow-lg"
+                  : "border border-blue-400/70 bg-blue-400/5")
+              }
+              style={{
+                left: Math.max(0, Math.min(1, b.x)) * 100 + "%",
+                top: Math.max(0, Math.min(1, b.y)) * 100 + "%",
+                width: Math.max(0, Math.min(1, b.w)) * 100 + "%",
+                height: Math.max(0, Math.min(1, b.h)) * 100 + "%",
+              }}
+            >
+              <span
+                className={
+                  "absolute -top-5 left-0 text-[10px] font-semibold px-1.5 py-0.5 rounded whitespace-nowrap " +
+                  (active ? "bg-rose-500 text-white" : "bg-blue-500/90 text-white")
+                }
+              >
+                {EV_TYPE_LABEL[e.tipo] || "Elemento"}
+              </span>
+            </div>
+          );
+        })}
+    </div>
+  );
+}
+
+/* ----------------------------- App ----------------------------- */
+
+function App() {
+  const [images, setImages] = useState([]);
+  const [selectedId, setSelectedId] = useState(null);
+  const [openAlertId, setOpenAlertId] = useState(null);
+  const [highlighted, setHighlighted] = useState([]);
+  const [dragOver, setDragOver] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const fileRef = useRef(null);
+
+  const selected = images.find((i) => i.id === selectedId) || null;
+
+  const addFiles = useCallback(async (fileList) => {
+    const files = Array.from(fileList || []).filter((f) => MEDIA_TYPES[f.type]);
+    const prepared = await Promise.all(
+      files.map(async (f) => {
+        const { dataUrl, base64 } = await fileToData(f);
+        return {
+          id: Math.random().toString(36).slice(2),
+          name: f.name,
+          mediaType: MEDIA_TYPES[f.type],
+          dataUrl,
+          base64,
+          status: "pendente",
+          result: null,
+          error: null,
+        };
+      })
+    );
+    if (prepared.length === 0) return;
+    setImages((prev) => {
+      const next = [...prev, ...prepared];
+      return next;
+    });
+    setSelectedId((cur) => cur || prepared[0].id);
+  }, []);
+
+  const analyze = useCallback(async (id) => {
+    setImages((prev) => prev.map((i) => (i.id === id ? { ...i, status: "analisando", error: null } : i)));
+    let img;
+    setImages((prev) => {
+      img = prev.find((i) => i.id === id);
+      return prev;
+    });
+    try {
+      const current = await new Promise((resolve) =>
+        setImages((prev) => {
+          resolve(prev.find((i) => i.id === id));
+          return prev;
+        })
+      );
+      const result = await callAnalysis(current);
+      setImages((prev) => prev.map((i) => (i.id === id ? { ...i, status: "concluido", result } : i)));
+    } catch (e) {
+      setImages((prev) =>
+        prev.map((i) => (i.id === id ? { ...i, status: "erro", error: e.message || "Falha na análise." } : i))
+      );
+    }
+  }, []);
+
+  const analyzeAll = useCallback(async () => {
+    const pending = images.filter((i) => i.status === "pendente" || i.status === "erro");
+    for (const img of pending) {
+      // sequencial para preservar limites de taxa
+      // eslint-disable-next-line no-await-in-loop
+      await analyze(img.id);
+    }
+  }, [images, analyze]);
+
+  const removeImage = (id) => {
+    setImages((prev) => prev.filter((i) => i.id !== id));
+    if (selectedId === id) {
+      setSelectedId((prev) => {
+        const rest = images.filter((i) => i.id !== id);
+        return rest.length ? rest[0].id : null;
+      });
+    }
+  };
+
+  const copyJson = () => {
+    if (!selected || !selected.result) return;
+    navigator.clipboard.writeText(JSON.stringify(selected.result, null, 2));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  const pendingCount = images.filter((i) => i.status === "pendente" || i.status === "erro").length;
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900" style={{ fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif" }}>
+      {/* Header */}
+      <header className="border-b border-slate-200 bg-white">
+        <div className="max-w-7xl mx-auto px-5 py-4 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+            <Gavel className="w-5 h-5 text-white" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-base font-bold tracking-tight text-slate-900 leading-tight">
+              Análise de Conformidade Publicitária
+            </h1>
+            <p className="text-xs text-slate-500 leading-tight">
+              Jogo Responsável e regulamentação de apostas · SPA/MF
+            </p>
+          </div>
+          {images.length > 0 && pendingCount > 0 && (
+            <button
+              onClick={analyzeAll}
+              className="ml-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors"
+            >
+              <Sparkles className="w-4 h-4" />
+              Analisar {pendingCount} {pendingCount === 1 ? "peça" : "peças"}
+            </button>
+          )}
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-5 py-6">
+        {/* Upload zone */}
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragOver(false);
+            addFiles(e.dataTransfer.files);
+          }}
+          className={
+            "rounded-2xl border-2 border-dashed transition-colors p-8 text-center cursor-pointer mb-6 " +
+            (dragOver ? "border-slate-900 bg-slate-100" : "border-slate-300 bg-white hover:border-slate-400")
+          }
+          onClick={() => fileRef.current && fileRef.current.click()}
+        >
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/png,image/jpeg,image/jpg,image/webp"
+            multiple
+            className="hidden"
+            onChange={(e) => addFiles(e.target.files)}
+          />
+          <div className="w-12 h-12 mx-auto rounded-full bg-slate-100 flex items-center justify-center mb-3">
+            <Upload className="w-5 h-5 text-slate-500" />
+          </div>
+          <p className="text-sm font-medium text-slate-700">
+            Arraste imagens aqui ou clique para selecionar
+          </p>
+          <p className="text-xs text-slate-400 mt-1">
+            PNG, JPG, JPEG ou WEBP · upload individual ou em lote
+          </p>
+        </div>
+
+        {images.length === 0 ? (
+          <div className="text-center py-12">
+            <FileImage className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+            <p className="text-sm text-slate-400">
+              Nenhuma peça carregada. Envie criativos, posts, banners ou landing pages para análise.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6">
+            {/* Sidebar list */}
+            <aside className="space-y-2">
+              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide px-1 mb-1">
+                Peças ({images.length})
+              </div>
+              {images.map((img) => {
+                const active = img.id === selectedId;
+                return (
+                  <div
+                    key={img.id}
+                    onClick={() => {
+                      setSelectedId(img.id);
+                      setOpenAlertId(null);
+                    }}
+                    className={
+                      "group flex gap-3 p-2.5 rounded-xl border cursor-pointer transition-all " +
+                      (active ? "border-slate-900 bg-white shadow-sm" : "border-slate-200 bg-white hover:border-slate-300")
+                    }
+                  >
+                    <img src={img.dataUrl} alt={img.name} className="w-14 h-14 rounded-lg object-cover border border-slate-100 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-medium text-slate-700 truncate">{img.name}</p>
+                      <div className="mt-1.5">
+                        {img.status === "pendente" && (
+                          <span className="text-[11px] text-slate-400">Aguardando análise</span>
+                        )}
+                        {img.status === "analisando" && (
+                          <span className="inline-flex items-center gap-1 text-[11px] text-blue-600">
+                            <Loader2 className="w-3 h-3 animate-spin" /> Analisando…
+                          </span>
+                        )}
+                        {img.status === "erro" && (
+                          <span className="text-[11px] text-rose-600">Erro · clique em analisar</span>
+                        )}
+                        {img.status === "concluido" && img.result && (
+                          <StatusBadge status={img.result.status_conformidade} />
+                        )}
+                      </div>
+                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        removeImage(img.id);
+                      }}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-300 hover:text-rose-500 self-start"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                );
+              })}
+            </aside>
+
+            {/* Detail */}
+            <section className="min-w-0">
+              {!selected ? (
+                <div className="text-center py-12 text-sm text-slate-400">Selecione uma peça.</div>
+              ) : (
+                <div className="space-y-5">
+                  {/* Image + actions */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      {selected.result ? (
+                        <EvidenceOverlay
+                          img={selected}
+                          evidences={selected.result.evidencias_extraidas}
+                          highlighted={highlighted}
+                        />
+                      ) : (
+                        <img src={selected.dataUrl} alt={selected.name} className="w-full rounded-lg border border-slate-200" />
+                      )}
+                      {selected.result &&
+                        selected.result.evidencias_extraidas.some((e) => e.bbox) && (
+                          <p className="text-[11px] text-slate-400 mt-2 flex items-center gap-1">
+                            <Info className="w-3 h-3" /> Marcações de posição são aproximadas. Passe o mouse sobre um alerta para destacar.
+                          </p>
+                        )}
+                    </div>
+
+                    <div className="space-y-4">
+                      {selected.status === "concluido" && selected.result ? (
+                        <>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <StatusBadge status={selected.result.status_conformidade} />
+                            <span
+                              className={
+                                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold " +
+                                (RISK_STYLES[selected.result.nivel_risco] || RISK_STYLES["Médio"]).chip
+                              }
+                            >
+                              <ShieldAlert className="w-3.5 h-3.5" />
+                              Risco {selected.result.nivel_risco}
+                            </span>
+                          </div>
+                          <div className="rounded-xl border border-slate-200 bg-white p-4">
+                            <ScoreGauge score={selected.result.score_risco} nivel={selected.result.nivel_risco} />
+                          </div>
+                          {selected.result.disposicao_recomendada && (
+                            <div
+                              className={
+                                "rounded-xl border p-3.5 flex items-start gap-2.5 " +
+                                (selected.result.disposicao_recomendada === "Aprovar"
+                                  ? "bg-emerald-50 border-emerald-200"
+                                  : selected.result.disposicao_recomendada === "Reprovar veiculação"
+                                  ? "bg-rose-50 border-rose-200"
+                                  : "bg-amber-50 border-amber-200")
+                              }
+                            >
+                              <Gavel
+                                className={
+                                  "w-4 h-4 mt-0.5 shrink-0 " +
+                                  (selected.result.disposicao_recomendada === "Aprovar"
+                                    ? "text-emerald-600"
+                                    : selected.result.disposicao_recomendada === "Reprovar veiculação"
+                                    ? "text-rose-600"
+                                    : "text-amber-600")
+                                }
+                              />
+                              <div>
+                                <span className="text-[11px] uppercase tracking-wide text-slate-500 font-medium block">
+                                  Disposição recomendada
+                                </span>
+                                <span className="text-sm font-semibold text-slate-800">
+                                  {selected.result.disposicao_recomendada}
+                                </span>
+                              </div>
+                            </div>
+                          )}
+                          {selected.result.resumo_executivo && (
+                            <div className="rounded-xl border border-slate-200 bg-white p-4">
+                              <div className="flex items-center gap-2 mb-1.5">
+                                <FileText className="w-4 h-4 text-slate-400" />
+                                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Resumo executivo</span>
+                              </div>
+                              <p className="text-sm text-slate-700 leading-relaxed">{selected.result.resumo_executivo}</p>
+                            </div>
+                          )}
+                          {selected.result.verificacoes_positivas.length > 0 && (
+                            <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
+                              <div className="flex items-center gap-2 mb-2">
+                                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                                <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wide">Conformidades verificadas</span>
+                              </div>
+                              <ul className="space-y-1">
+                                {selected.result.verificacoes_positivas.map((v, i) => (
+                                  <li key={i} className="text-sm text-slate-700 flex gap-2">
+                                    <span className="text-emerald-500">✓</span>
+                                    <span>{v}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          <button
+                            onClick={copyJson}
+                            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"
+                          >
+                            <Copy className="w-4 h-4" />
+                            {copied ? "JSON copiado" : "Copiar JSON do parecer"}
+                          </button>
+                        </>
+                      ) : selected.status === "analisando" ? (
+                        <div className="rounded-xl border border-slate-200 bg-white p-8 flex flex-col items-center justify-center text-center">
+                          <Loader2 className="w-7 h-7 text-blue-500 animate-spin mb-3" />
+                          <p className="text-sm font-medium text-slate-600">Executando parecer de conformidade…</p>
+                          <p className="text-xs text-slate-400 mt-1">OCR, identificação de elementos e checagem regulatória.</p>
+                        </div>
+                      ) : (
+                        <div className="rounded-xl border border-slate-200 bg-white p-6 text-center">
+                          {selected.status === "erro" && (
+                            <p className="text-sm text-rose-600 mb-3">{selected.error}</p>
+                          )}
+                          <p className="text-sm text-slate-500 mb-4">Esta peça ainda não foi analisada.</p>
+                          <button
+                            onClick={() => analyze(selected.id)}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors"
+                          >
+                            <Scale className="w-4 h-4" />
+                            Analisar conformidade
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Full report */}
+                  {selected.status === "concluido" && selected.result && (
+                    <div className="space-y-4">
+                      {/* Alertas */}
+                      <Section icon={AlertTriangle} title="Alertas e evidências" count={selected.result.alertas.length}>
+                        {selected.result.alertas.length === 0 ? (
+                          <p className="text-sm text-emerald-600 flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4" /> Nenhum alerta identificado.
+                          </p>
+                        ) : (
+                          <div className="space-y-2">
+                            {selected.result.alertas.map((a, idx) => {
+                              const aid = a.id || "a" + idx;
+                              return (
+                                <AlertCard
+                                  key={aid}
+                                  alert={a}
+                                  open={openAlertId === aid}
+                                  onToggle={() => setOpenAlertId(openAlertId === aid ? null : aid)}
+                                  onHover={setHighlighted}
+                                />
+                              );
+                            })}
+                          </div>
+                        )}
+                      </Section>
+
+                      {/* Regras avaliadas */}
+                      {selected.result.regras_avaliadas.length > 0 && (
+                        <Section icon={ListChecks} title="Regras avaliadas" count={selected.result.regras_avaliadas.length}>
+                          <div className="overflow-hidden rounded-lg border border-slate-100">
+                            <table className="w-full text-sm">
+                              <tbody>
+                                {selected.result.regras_avaliadas.map((r, i) => {
+                                  const ok = r.status === "Atendida";
+                                  const na = r.status === "Não aplicável";
+                                  const aten = r.status === "Atenção";
+                                  const normaTxt = [r.norma, r.dispositivo].filter(Boolean).join(", ");
+                                  return (
+                                    <tr key={i} className={i % 2 ? "bg-slate-50/50" : "bg-white"}>
+                                      <td className="px-3 py-2.5 align-top">
+                                        <p className="text-slate-700">{r.regra}</p>
+                                        {normaTxt && <p className="text-xs text-slate-400 mt-0.5">{normaTxt}</p>}
+                                        {r.observacao && <p className="text-xs text-slate-500 mt-0.5 italic">{r.observacao}</p>}
+                                      </td>
+                                      <td className="px-3 py-2.5 align-top whitespace-nowrap w-px">
+                                        <span
+                                          className={
+                                            "inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-medium " +
+                                            (ok
+                                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                              : na
+                                              ? "bg-slate-50 text-slate-500 border-slate-200"
+                                              : aten
+                                              ? "bg-amber-50 text-amber-700 border-amber-200"
+                                              : "bg-rose-50 text-rose-700 border-rose-200")
+                                          }
+                                        >
+                                          {ok ? <CheckCircle2 className="w-3 h-3" /> : na ? null : aten ? <AlertTriangle className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
+                                          {r.status}
+                                        </span>
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
+                        </Section>
+                      )}
+
+                      {/* Regras descumpridas */}
+                      {selected.result.regras_descumpridas.length > 0 && (
+                        <Section icon={XCircle} title="Regras potencialmente descumpridas" count={selected.result.regras_descumpridas.length}>
+                          <ul className="space-y-1.5">
+                            {selected.result.regras_descumpridas.map((r, i) => (
+                              <li key={i} className="flex gap-2 text-sm text-slate-700">
+                                <span className="text-rose-400 mt-0.5">•</span>
+                                <span>{r}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </Section>
+                      )}
+
+                      {/* Fundamentação */}
+                      {selected.result.fundamentacao && (
+                        <Section icon={Gavel} title="Fundamentação regulatória">
+                          <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{selected.result.fundamentacao}</p>
+                        </Section>
+                      )}
+
+                      {/* Recomendações */}
+                      {selected.result.recomendacoes.length > 0 && (
+                        <Section icon={ListChecks} title="Recomendações práticas" count={selected.result.recomendacoes.length}>
+                          <ul className="space-y-2">
+                            {selected.result.recomendacoes.map((r, i) => (
+                              <li key={i} className="flex gap-2.5 text-sm text-slate-700">
+                                <span className="shrink-0 w-5 h-5 rounded-full bg-blue-50 text-blue-600 text-[11px] font-semibold flex items-center justify-center mt-0.5">
+                                  {i + 1}
+                                </span>
+                                <span>{r}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </Section>
+                      )}
+
+                      {/* Evidências extraídas */}
+                      {selected.result.evidencias_extraidas.length > 0 && (
+                        <Section icon={Layers} title="Elementos extraídos" count={selected.result.evidencias_extraidas.length}>
+                          <div className="flex flex-wrap gap-2">
+                            {selected.result.evidencias_extraidas.map((e) => (
+                              <span
+                                key={e.id}
+                                onMouseEnter={() => setHighlighted([e.id])}
+                                onMouseLeave={() => setHighlighted([])}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-600 cursor-default"
+                              >
+                                <span className="font-semibold text-slate-400">{EV_TYPE_LABEL[e.tipo] || "Elemento"}:</span>
+                                <span className="truncate max-w-[220px]">{e.conteudo}</span>
+                              </span>
+                            ))}
+                          </div>
+                        </Section>
+                      )}
+
+                      {/* OCR */}
+                      {selected.result.texto_ocr && (
+                        <Section icon={Eye} title="Texto extraído (OCR)">
+                          <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{selected.result.texto_ocr}</p>
+                        </Section>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+          </div>
+        )}
+
+        {/* Disclaimer */}
+        <footer className="mt-10 border-t border-slate-200 pt-5">
+          <p className="text-xs text-slate-400 leading-relaxed max-w-3xl">
+            Ferramenta de triagem preventiva. A análise é automatizada, adota postura conservadora e não substitui a
+            revisão jurídica humana nem constitui parecer formal. As marcações de posição na imagem são aproximadas e a
+            fundamentação deve ser confirmada contra o texto vigente das normas da SPA/MF antes de qualquer decisão.
+          </p>
+        </footer>
+      </main>
+    </div>
+  );
+}
+
+const __root = ReactDOM.createRoot(document.getElementById("root"));
+__root.render(React.createElement(App));
+  </script>
+</body>
+</html>
